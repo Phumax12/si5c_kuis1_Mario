@@ -10,6 +10,10 @@ const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
 const categoriesRoutes = require('./routes/categoriesRoutes'); 
 const businessRoutes = require('./routes/businessRoutes');
 
+if (!process.env.JWT_SECRET) {
+  console.error('JWT_SECRET belum diisi di .env');
+  process.exit(1);
+}
 const app = express();
 const PORT = process.env.PORT || 3000;
 
